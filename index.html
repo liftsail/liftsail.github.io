@@ -4,7 +4,7 @@
 	<meta charset="utf-8">
         <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
 	<link rel="shortcut icon" href="https://no2e.com/zb_users/upload/2021/02/202102201613794244464063.png" type="image/x-icon">
-        <title>帅呆了🚀</title>
+        <title>不积跬步无以至千里</title>
         <meta name="keywords" content="liftsail.top" />
         <meta name="description" content="liftsail.top" />
     </head>
@@ -12,12 +12,12 @@
         <div style="text-align:center;border-width:1px;border-style:solid;border-color:rgb(2, 204, 245);background-color:#79918e6b;border-radius:20px;">
           <p>
           	<img style="border-radius:50%;max-width:100px;max-height:100px;" src="./style/images/H6dab62e0541a46969864585570bca3a6Q.jpg"></p>
-             <h1 style="color:#fff;"><strong>liftsail.top</strong>
+             <h1 style="color:#fff;"><strong>liftsail</strong>
              </h1>
-           <p style="font-size:3vh;color:#fff;">诚信是人最美丽的外套,是心灵最圣洁的鲜花。。</p>
+           <p style="font-size:3vh;color:#fff;">诚信是人最美丽的外套,是心灵最圣洁的鲜花。</p>
            <p style="line-height:3;">
 		   
-           <a style="border-radius:10px;padding:7px 30px;color:#fff;border-style:solid;text-decoration:none;" href="http://www.liftsail.top">主页</a>
+           <a style="border-radius:10px;padding:7px 30px;color:#fff;border-style:solid;text-decoration:none;" href="https://liftsail.github.io/">主页</a>
            <a style="border-radius:10px;padding:7px 30px;color:#fff;border-style:solid;text-decoration:none;" href="https://www.cnblogs.com/liftsail">博客</a>
 	   <a style="border-radius:10px;padding:7px 30px;color:#fff;border-style:solid;text-decoration:none;" href="https://liftsail.github.io/category.html">目录</a>
 		   <!--
@@ -28,19 +28,30 @@
 		   <!--
 		   https://www.xmpan.com/
 		   -->
-         </p><p><script src="https://pv.sohu.com/cityjson?ie=utf-8"></script>
-            <span style="color:#bd8787;">你的IP:<script>
-                    document.write(returnCitySN["cip"])
-                   </script></span>
          </p>
-         <p style="color:#fff;">你的地址:
-		 <script>
-                    document.write(returnCitySN["cname"])
-                 </script>
-	</p>
-	<p><a style="text-decoration:none;color:#fff;" href="https://www.ncac.gov.cn/">©版权所有</a></p>
+
+			<p style="color:#bd8787;">你的IP: <span id="ip-display">加载中...</span></p>
+			<p style="color:#fff;">你的地址: <span id="addr-display">加载中...</span></p>
+
+			
+	<p><a style="text-decoration:none;color:#fff;" href="https://liftsail.github.io">©版权所有</a></p>
         <script type="text/javascript" color="255,255,255" opacity='0.7' zIndex="-2" count="200" src="./style/js/canvas-nest.min.js"></script>
         </div>
-     
+
+	<script>
+	(async function() {
+	    try {
+	        const res = await fetch('https://ipapi.co/json/');
+	        const data = await res.json();
+	        document.getElementById('ip-display').textContent = data.ip || '未知';
+	        const addr = [data.region, data.city].filter(Boolean).join(' ');
+	        document.getElementById('addr-display').textContent = addr || data.country_name || '未知';
+	    } catch (e) {
+	        document.getElementById('ip-display').textContent = '获取失败';
+	        document.getElementById('addr-display').textContent = '获取失败';
+	    }
+	})();
+	</script>
+
 </body>
 </html>
